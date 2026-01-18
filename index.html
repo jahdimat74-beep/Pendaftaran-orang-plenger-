@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Grup Orang-Orang Plenger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .form-section, .members-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2575fc;
+            box-shadow: 0 0 0 2px rgba(37, 117, 252, 0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+        }
+        
+        .members-list {
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .member-item {
+            background-color: #f9f9f9;
+            border-left: 4px solid #2575fc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .member-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .member-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .member-role {
+            background-color: #e6f0ff;
+            color: #2575fc;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .counter {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2575fc;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .empty-message {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pendaftaran Grup</h1>
+            <p class="subtitle">"Orang-Orang Plenger" - Bergabunglah dengan komunitas kami!</p>
+        </header>
+        
+        <div class="main-content">
+            <section class="form-section">
+                <h2 class="section-title">Form Pendaftaran</h2>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="fullName">Nama Lengkap</label>
+                        <input type="text" id="fullName" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="nama@contoh.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon</label>
+                        <input type="tel" id="phone" placeholder="08xxxxxxxxxx" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role">Peran dalam Grup</label>
+                        <select id="role" required>
+                            <option value="" disabled selected>Pilih peran Anda</option>
+                            <option value="Anggota">Anggota</option>
+                            <option value="Koordinator">Koordinator</option>
+                            <option value="Pengurus">Pengurus</option>
+                            <option value="Penasehat">Penasehat</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skills">Keahlian/Keterampilan</label>
+                        <textarea id="skills" rows="3" placeholder="Deskripsikan keahlian atau keterampilan Anda" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Daftar Sekarang</button>
+                </form>
+            </section>
+            
+            <section class="members-section">
+                <h2 class="section-title">Anggota Terdaftar</h2>
+                <div class="counter" id="memberCounter">
+                    Total Anggota: <span id="count">0</span>
+                </div>
+                <div class="members-list" id="membersList">
+                    <!-- Daftar anggota akan ditampilkan di sini -->
+                    <div class="empty-message" id="emptyMessage">
+                        Belum ada anggota yang terdaftar. Jadilah yang pertama!
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>© 2023 Grup Orang-Orang Plenger. Semua hak dilindungi.</p>
+            <p>Tools Pendaftaran ini dibuat dengan HTML, CSS, dan JavaScript.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Inisialisasi data anggota (disimpan di localStorage)
+        let members = JSON.parse(localStorage.getItem('plengerMembers')) || [];
+        
+        // Fungsi untuk menampilkan jumlah anggota
+        function updateMemberCounter() {
+            const countElement = document.getElementById('count');
+            countElement.textContent = members.length;
+        }
+        
+        // Fungsi untuk menampilkan daftar anggota
+        function displayMembers() {
+            const membersList = document.getElementById('membersList');
+            const emptyMessage = document.getElementById('emptyMessage');
+            
+            // Kosongkan daftar anggota
+            membersList.innerHTML = '';
+            
+            // Tampilkan pesan jika tidak ada anggota
+            if (members.length === 0) {
+                membersList.appendChild(emptyMessage);
+                emptyMessage.style.display = 'block';
+                return;
+            }
+            
+            // Sembunyikan pesan kosong
+            emptyMessage.style.display = 'none';
+            
+            // Tampilkan setiap anggota
+            members.forEach((member, index) => {
+                const memberElement = document.createElement('div');
+                memberElement.className = 'member-item';
+                memberElement.innerHTML = `
+                    <div class="member-info">
+                        <h4>${member.fullName}</h4>
+                        <p>${member.email} • ${member.phone}</p>
+                        <p>${member.skills}</p>
+                    </div>
+                    <div class="member-role">${member.role}</div>
+                `;
+                membersList.appendChild(memberElement);
+            });
+        }
+        
+        // Fungsi untuk menambahkan anggota baru
+        function addMember(fullName, email, phone, role, skills) {
+            const newMember = {
+                id: Date.now(), // ID unik berdasarkan timestamp
+                fullName,
+                email,
+                phone,
+                role,
+                skills
+            };
+            
+            members.push(newMember);
+            
+            // Simpan ke localStorage
+            localStorage.setItem('plengerMembers', JSON.stringify(members));
+            
+            // Perbarui tampilan
+            updateMemberCounter();
+            displayMembers();
+            
+            // Tampilkan pesan sukses
+            alert(`Selamat ${fullName}! Pendaftaran Anda sebagai ${role} berhasil.`);
+        }
+        
+        // Fungsi untuk memvalidasi form
+        function validateForm(fullName, email, phone, role, skills) {
+            // Validasi nama
+            if (fullName.trim().length < 3) {
+                alert('Nama lengkap harus minimal 3 karakter.');
+                return false;
+            }
+            
+            // Validasi email sederhana
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Harap masukkan alamat email yang valid.');
+                return false;
+            }
+            
+            // Validasi nomor telepon
+            const phoneRegex = /^[0-9]{10,15}$/;
+            if (!phoneRegex.test(phone.replace(/\D/g, ''))) {
+                alert('Harap masukkan nomor telepon yang valid (10-15 digit).');
+                return false;
+            }
+            
+            // Validasi peran
+            if (!role) {
+                alert('Harap pilih peran dalam grup.');
+                return false;
+            }
+            
+            // Validasi keahlian
+            if (skills.trim().length < 5) {
+                alert('Harap deskripsikan keahlian atau keterampilan Anda.');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Event listener untuk form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Ambil nilai dari form
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const role = document.getElementById('role').value;
+            const skills = document.getElementById('skills').value;
+            
+            // Validasi form
+            if (validateForm(fullName, email, phone, role, skills)) {
+                // Tambahkan anggota baru
+                addMember(fullName, email, phone, role, skills);
+                
+                // Reset form
+                document.getElementById('registrationForm').reset();
+            }
+        });
+        
+        // Inisialisasi tampilan saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            updateMemberCounter();
+            displayMembers();
+            
+            // Tambahkan beberapa anggota contoh jika kosong
+            if (members.length === 0) {
+                // Contoh data anggota (bisa dihapus jika tidak diperlukan)
+                const exampleMembers = [
+                    {
+                        id: 1,
+                        fullName: "Ahmad Sudirman",
+                        email: "ahmad@example.com",
+                        phone: "081234567890",
+                        role: "Koordinator",
+                        skills: "Manajemen proyek, komunikasi tim"
+                    },
+                    {
+                        id: 2,
+                        fullName: "Sari Dewi",
+                        email: "sari@example.com",
+                        phone: "082345678901",
+                        role: "Pengurus",
+                        skills: "Desain grafis, media sosial"
+                    }
+                ];
+                
+                // Simpan contoh anggota jika tidak ada data
+                members = exampleMembers;
+                localStorage.setItem('plengerMembers', JSON.stringify(members));
+                updateMemberCounter();
+                displayMembers();
+            }
+        });
+    </script>
+</body>
+</html>
